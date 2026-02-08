@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: float 7s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-shadow: 3px 3px 10px #000;
+    margin-bottom: 40px;
+  }
+
+  .buttons {
+    position: relative;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+  }
+
+  button {
+    padding: 20px 45px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #00ff99;
+    color: #000;
+  }
+
+  #no {
+    background: #ff0033;
+    color: #fff;
+    position: absolute;
+    pointer-events: none; /* NO click allowed */
+  }
+
+  /* Celebration */
+  #celebration {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  #celebration h2 {
+    font-size: 3rem;
+    color: yellow;
+    text-shadow: 4px 4px 12px #000;
+  }
+
+  .graffiti {
+    position: fixed;
+    font-size: 2rem;
+    font-weight: bold;
+    opacity: 0.9;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>RUSI, WILL YOU BE MY VALENTINE? 💖</h1>
+  <div class="buttons">
+    <button id="yes">YES 😍</button>
+    <button id="no">NO 😜</button>
+  </div>
+</div>
+
+<div class="container" id="celebration">
+  <h2>I KNEW YOU LOVE ME 💕🥰💘</h2>
+</div>
+
+<script>
+  /* Floating hearts */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }, 300);
+
+  const noBtn = document.getElementById("no");
+
+  function moveNo() {
+    noBtn.style.left = Math.random() * 70 + "vw";
+    noBtn.style.top = Math.random() * 70 + "vh";
+  }
+
+  // Desktop hover escape
+  document.addEventListener("mousemove", moveNo);
+
+  // Touch escape (just in case)
+  document.addEventListener("touchstart", moveNo);
+
+  // YES click
+  document.getElementById("yes").onclick = () => {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("celebration").style.display = "flex";
+
+    // Graffiti explosion
+    const words = ["LOVE 💘", "😍", "🥰", "FOREVER", "💖", "😘"];
+    for (let i = 0; i < 25; i++) {
+      const g = document.createElement("div");
+      g.className = "graffiti";
+      g.innerText = words[Math.floor(Math.random() * words.length)];
+      g.style.left = Math.random() * 100 + "vw";
+      g.style.top = Math.random() * 100 + "vh";
+      g.style.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      g.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+      document.body.appendChild(g);
+    }
+  };
+</script>
+
+</body>
+</html>
